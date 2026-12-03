@@ -1,0 +1,15 @@
+# --- початок спостереження 2026-12-03 17:52:46.571, каталог: Z:\tmp\claude-1000\lab3w\watched ---
+2026-12-03 17:52:50.194 | СТВОРЕНО (FILE_ACTION_ADDED) | report.txt
+2026-12-03 17:52:50.194 | ЗМІНЕНО (FILE_ACTION_MODIFIED) | report.txt
+2026-12-03 17:52:51.701 | ЗМІНЕНО (FILE_ACTION_MODIFIED) | report.txt
+2026-12-03 17:52:53.213 | СТВОРЕНО (FILE_ACTION_ADDED) | photos
+2026-12-03 17:52:54.721 | ПЕРЕЙМЕНОВАНО: старе ім'я (FILE_ACTION_RENAMED_OLD_NAME) | report.txt
+2026-12-03 17:52:54.721 | ПЕРЕЙМЕНОВАНО: нове ім'я (FILE_ACTION_RENAMED_NEW_NAME) | report_v2.txt
+2026-12-03 17:52:56.228 | СТВОРЕНО (FILE_ACTION_ADDED) | big.bin
+2026-12-03 17:52:56.230 | ЗМІНЕНО (FILE_ACTION_MODIFIED) | big.bin
+2026-12-03 17:52:57.736 | ЗМІНЕНО (FILE_ACTION_MODIFIED) | big.bin
+2026-12-03 17:52:59.246 | ЗМІНЕНО (FILE_ACTION_MODIFIED) | report_v2.txt
+2026-12-03 17:53:00.752 | ВИДАЛЕНО (FILE_ACTION_REMOVED) | report_v2.txt
+2026-12-03 17:53:02.263 | ВИДАЛЕНО (FILE_ACTION_REMOVED) | photos
+2026-12-03 17:53:03.769 | ВИДАЛЕНО (FILE_ACTION_REMOVED) | big.bin
+# --- кінець спостереження 2026-12-03 17:53:08.780 ---
