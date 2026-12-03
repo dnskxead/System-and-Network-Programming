@@ -1,0 +1,15 @@
+/tmp/claude-1000/lab2sb:
+20261203-172902.zip
+archive
+baza
+ipon.txt
+lab.cmd
+lab.log
+mail_outbox.txt
+run.cmd
+shims
+systeminfo-20261203-172902.txt
+
+/tmp/claude-1000/lab2sb/archive:
+20261203-172902.zip
+recent.zip

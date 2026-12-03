@@ -1,0 +1,16 @@
+/tmp/claude-1000/lab2sb:
+20261203-172857.zip
+archive
+baza
+ipon.txt
+lab.cmd
+lab.log
+run.cmd
+shims
+shutdown_calls.txt
+systeminfo-20261203-172857.txt
+
+/tmp/claude-1000/lab2sb/archive:
+20261202-120000.zip
+20261203-172857.zip
+recent.zip

@@ -1,0 +1,129 @@
+Host Name:                  DENYS
+OS Name:                    Microsoft Windows 10 Pro
+OS Version:                 10.0.19043
+OS Manufacturer:            The Wine Project
+OS Configuration:           Standalone Workstation
+OS Build Type:              Multiprocessor Free
+Registered Owner:           
+Registered Organization:    
+Product ID:                 12345-oem-0000001-54321
+Original Install Date:      03.12.2026, 14:24:08
+System Boot Time:           03.12.2026, 15:28:53
+System Manufacturer:        LENOVO
+System Model:               82WK
+System Type:                x64-based PC
+Processor(s):               1 Processor(s) Installed.
+                            [01]: Intel64 Family 6 Model 191 Stepping 2 GenuineIntel ~4700 Mhz
+BIOS Version:               KWCN54WW
+Windows Directory:          C:\windows
+System Directory:           C:\windows\system32
+Boot Device:                \Device\HarddiskVolume1
+System Locale:              uk-UA;Ukrainian (Ukraine)
+Input Locale:               uk-UA;Ukrainian (Ukraine)
+Time Zone:                  (UTC+02:00) Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius
+Total Physical Memory:      31314 MB
+Available Physical Memory:  10813 MB
+Virtual Memory: Max Size:   134217727 MB
+Virtual Memory: Available:  134217692 MB
+Page File Location(s):      c:\pagefile.sys
+Domain:                     WORKGROUP
+Hotfix(es):                 1 Hotfix(es) Installed.
+                            [01]: http://winehq.org
+Network Card(s):            24 NICs(s) Installed.
+                            [01]: veth2b77cc3
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::b084:a1ff:fe5d:f298%13
+                            [02]: veth2106f6f
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::c8af:a7ff:feec:fc82%24
+                            [03]: wlp0s20f3
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::e42e:ee7f:8330:242d%3
+                                  [02]: 192.168.68.59
+                            [04]: br-934980b52d88
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::c826:1eff:fe33:dc3%4
+                                  [02]: 172.20.0.1
+                            [05]: veth39bc48f
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::3822:f5ff:fe39:26ef%23
+                            [06]: br-4e528a6abffc
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::ec22:c1ff:fe90:4cb1%6
+                                  [02]: 172.18.0.1
+                            [07]: vetha43ee0e
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::c006:37ff:fe9e:9f3a%22
+                            [08]: vethb887746
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::ecc7:33ff:fe9b:25db%8
+                            [09]: veth8e0ba9c
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::a42f:acff:fe43:a8de%9
+                            [10]: veth90554f0
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::64a5:22ff:fea8:2d55%10
+                            [11]: vethea2d59b
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::4b0:adff:fe0d:f516%11
+                            [12]: vetha822d49
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::9424:25ff:fe6a:5fbb%12
+                            [13]: veth94c506e
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::804d:48ff:fe4a:6ee3%25
+                            [14]: veth4e05ff7
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::74ef:d1ff:fe2a:ccdd%14
+                            [15]: veth905f2dd
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::5c48:d0ff:fe25:ca88%15
+                            [16]: vethddb7d2c
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::5048:8dff:fec5:ef97%16
+                            [17]: vethd020a15
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::38e7:2ff:fe80:6541%17
+                            [18]: veth3ae4c8f
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::a885:abff:fea8:f2e6%18
+                            [19]: veth5ed899d
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::6812:2ff:fee1:4f1a%19
+                            [20]: vethedf41e2
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::688f:73ff:fe83:b05b%20
+                            [21]: veth055801a
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: fe80::ec38:90ff:fe8a:6f5e%21
+                            [22]: br-f6df1d068dc2
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: 172.19.0.1
+                            [23]: enp12s0
+                                  DHCP Enabled: Yes
+                            [24]: docker0
+                                  DHCP Enabled: Yes
+                                  IP Addresse(es)
+                                  [01]: 172.17.0.1

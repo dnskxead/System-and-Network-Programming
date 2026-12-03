@@ -1,0 +1,12 @@
+TO: admin@example.com
+SUBJECT: Lab2: немає архіву за 20261202
+BODY: У каталозі Z:\tmp\claude-1000\lab2sb\archive відсутній архів за попередній день.
+---
+TO: admin@example.com
+SUBJECT: Lab2: недоступні IP
+BODY: Недоступні адреси з ipon.txt: 192.0.2.1 192.0.2.77
+---
+TO: admin@example.com
+SUBJECT: Lab2: log-файл завеликий
+BODY: Розмір lab.log - 2 КБ, ліміт - 1 КБ.
+---
