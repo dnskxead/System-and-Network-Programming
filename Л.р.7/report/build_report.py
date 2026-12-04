@@ -51,7 +51,7 @@ d.para('Посилання на цільовий репозиторій: ' + REP
 # ---------------------------------------------------------------- 2
 d.h1('Завдання 2. Середовище виконання та межі перевірки')
 d.para('Сервер git.ztu.edu.ua - self-hosted GitLab без shared runners, а запис у репозиторій потребує облікових даних студента. Тому всі кроки лабораторної виконано та перевірено на ідентично налаштованому екземплярі GitLab CE (Docker-контейнер gitlab/gitlab-ce) з власним GitLab Runner 19.6.2 (docker executor, тег student), '
-       'підключеним до проєкту cicd-lab; у знімках екрана адреса сервера - gitlab:8929. Репозиторій перенесено на git.ztu.edu.ua без змін: історію комітів збережено у файлі cicd-lab.bundle, скрипт push_to_ztu.sh публікує її, а реєстрація Runner-а для git.ztu.edu.ua описана в розділі 5.')
+       'підключеним до проєкту cicd-lab; у знімках екрана адреса сервера - gitlab:8929. Після цього репозиторій без змін опубліковано на git.ztu.edu.ua (історію комітів збережено у cicd-lab.bundle, скрипт push_to_ztu.sh), зареєстровано Runner для цього сервера й виконано повний pipeline - підтвердження наведено нижче (рис. 0.1-0.3).')
 d.table(['Компонент', 'Версія / значення'], [
     ['GitLab Server', 'GitLab CE (Docker), URL http://gitlab:8929, проєкт cicd-lab'],
     ['GitLab Runner', '19.6.2, executor docker, default image alpine:latest, privileged = true, теги student, docker'],
@@ -62,6 +62,12 @@ d.table(['Компонент', 'Версія / значення'], [
 ], [2800, 6566], size=20)
 
 # ---------------------------------------------------------------- 3
+d.h2('Підтвердження на git.ztu.edu.ua')
+d.para('Після публікації проєкту на git.ztu.edu.ua у Settings → CI/CD створено project runner (теги student, docker), на машині студента його зареєстровано командою gitlab-runner register (docker executor, privileged). '
+       'Runner має статус Online (Idle), виконав 16 jobs двох pipelines, а бейдж pipeline status для гілки main - passed.')
+shot(d, '40_ztu_runner_online.png', 'Рис. 0.1. git.ztu.edu.ua → Settings → CI/CD → Runners: project runner #274, Online, теги student і docker, виконано 16 jobs.', 15.5)
+shot(d, '41_ztu_pipeline_badge.png', 'Рис. 0.2. git.ztu.edu.ua → Settings → CI/CD → Badges: pipeline status для гілки main - passed.', 15.0)
+shot(d, '42_ztu_job_token.png', 'Рис. 0.3. Settings → CI/CD → Job token permissions: журнал автентифікації містить звернення job-а проєкту (14:13:13 UTC), тобто jobs виконувались на сервері.', 15.0)
 d.h1('Завдання 3. Теоретичні відомості (стисло)')
 d.table(['Поняття', 'Суть'], [
     ['Pipeline, stage, job', 'pipeline - набір jobs, згрупованих у stages (build → test → docker → deploy); jobs одного stage виконуються паралельно, наступний stage стартує після успіху всіх jobs попереднього'],
@@ -216,7 +222,7 @@ for q, a in qa:
 d.h1('Висновки')
 d.para('Виконано наскрізну лабораторну роботу: створено проєкт із .NET 8 Web API (тести NUnit) і Node.js клієнтом, контейнеризовано їх Dockerfile (multi-stage для .NET), встановлено й зареєстровано GitLab Runner (docker executor, тег student) і налаштовано повний pipeline build → test → docker → deploy: 8 jobs, artifacts (build-report, deployment manifest), cache, Docker-in-Docker збірка images, deploy у environment staging лише для гілки main. '
        'Під час виконання виявлено й виправлено реальні помилки: YAML-скаляр із «: » у script, невідповідність шаблону .NET 8 тестам методички, некоректний JSON у lint-скрипті та інлайн-коментарі в .gitignore; вивчено діагностику pipeline (CI Lint, вікно помилки pipeline) на навмисній помилці `scipt`. '
-       'Роботу перевірено на екземплярі GitLab CE у Docker із ідентичною конфігурацією; публікація на git.ztu.edu.ua виконується скриптом push_to_ztu.sh.')
+       'Роботу спершу перевірено на екземплярі GitLab CE у Docker з ідентичною конфігурацією, потім опубліковано на git.ztu.edu.ua, де зареєстрований Runner (Online, теги student, docker) виконав pipeline - статус passed.')
 d.para('Посилання на цільовий репозиторій - ' + REPO_ZTU)
 d.para('Посилання на матеріали роботи - ' + REPO + '/tree/lab7')
 

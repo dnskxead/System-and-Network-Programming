@@ -8,6 +8,6 @@
 | `ГрицайДенис_СМП_ЛР_7.pdf` / `.docx` | звіт |
 | `screenshots/`, `report/logs/` | знімки екрана, журнали pipelines |
 
-Перевірка виконана на локальному GitLab CE (Docker) із GitLab Runner 19.6.2 (docker executor, теги `student,docker`):
+Перевірка виконана на локальному GitLab CE (Docker), потім на git.ztu.edu.ua (Runner online, pipeline passed); Runner 19.6.2 (docker executor, теги `student,docker`):
 усі 8 jobs пройшли (pipeline #5), деплой — лише для `main`.
 Реєстрація Runner-а для git.ztu.edu.ua — розділ 6 звіту; теги Runner-а мають збігатися з `tags: [student]`.
