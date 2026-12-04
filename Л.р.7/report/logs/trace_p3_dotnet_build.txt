@@ -1,0 +1,80 @@
+2026-12-04T13:37:31.809241Z 00O [0KRunning with gitlab-runner 19.6.2 (ea3e7b9e)[0;m
+2026-12-04T13:37:31.809262Z 00O [0K  on 3212fa28562d GMLXMJGFt, system ID: r_IqWWVEeuqclz[0;m
+2026-12-04T13:37:31.809264Z 00O [0K  UUID: 01a2413c-260f-7882-8685-6fae068c9032[0;m
+2026-12-04T13:37:31.809304Z 00O section_start:1796391451:prepare_executor[0K
+2026-12-04T13:37:31.809308Z 00O+[0K[36;1mPreparing the "docker" executor[0;m[0;m
+2026-12-04T13:37:31.818535Z 00O [0KUsing Docker executor with image mcr.microsoft.com/dotnet/sdk:8.0 ...[0;m
+2026-12-04T13:37:33.266653Z 00O [0KUsing effective pull policy of [if-not-present] for container mcr.microsoft.com/dotnet/sdk:8.0[0;m
+2026-12-04T13:37:33.286600Z 00O [0KUsing locally found image version due to "if-not-present" pull policy[0;m
+2026-12-04T13:37:33.286608Z 00O [0KUsing docker image sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 for mcr.microsoft.com/dotnet/sdk:8.0 with digest mcr.microsoft.com/dotnet/sdk@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 ...[0;m
+2026-12-04T13:37:33.286613Z 00O section_end:1796391453:prepare_executor[0K
+2026-12-04T13:37:33.286706Z 00O+section_start:1796391453:prepare_script[0K
+2026-12-04T13:37:33.286709Z 00O+[0K[36;1mPreparing environment[0;m[0;m
+2026-12-04T13:37:33.294977Z 00O [0KUsing effective pull policy of [if-not-present] for container sha256:43fe0297f6289a77e2e7b5e941e4d67f0b8b993d90bc380750598d2889b1fec1[0;m
+2026-12-04T13:37:33.595719Z 01O Running on runner-gmlxmjgft-project-1-concurrent-0 via 3212fa28562d...
+2026-12-04T13:37:33.602372Z 01O Running on CPU: 13th Gen Intel(R) Core(TM) i5-13500HX (avx, avx2)
+2026-12-04T13:37:33.767078Z 00O section_end:1796391453:prepare_script[0K
+2026-12-04T13:37:33.767796Z 00O+section_start:1796391453:get_sources[0K
+2026-12-04T13:37:33.767807Z 00O+[0K[36;1mGetting source from Git repository[0;m[0;m
+2026-12-04T13:37:34.010807Z 01O [32;1mGitaly correlation ID: 01M90MCF0EA50YFX4E5S0JZD70[0;m
+2026-12-04T13:37:34.015589Z 01O [32;1mFetching changes with git depth set to 20...[0;m
+2026-12-04T13:37:34.018186Z 01O Reinitialized existing Git repository in /builds/root/cicd-lab/.git/
+2026-12-04T13:37:34.021521Z 01O [32;1mCreated fresh repository.[0;m
+2026-12-04T13:37:34.171835Z 01O [32;1mChecking out f51950bf as detached HEAD (ref is main)...[0;m
+2026-12-04T13:37:34.205441Z 01O 
+2026-12-04T13:37:34.205447Z 01O [32;1mSkipping Git submodules setup[0;m
+2026-12-04T13:37:34.325545Z 00O section_end:1796391454:get_sources[0K
+2026-12-04T13:37:34.325827Z 00O+section_start:1796391454:restore_cache[0K
+2026-12-04T13:37:34.325832Z 00O+[0K[36;1mRestoring cache[0;m[0;m
+2026-12-04T13:37:34.584263Z 01O [32;1mChecking cache for main-protected...[0;m
+2026-12-04T13:37:34.617975Z 01E No URL provided, cache will not be downloaded from shared cache server. Instead a local version of cache will be extracted.[0;m 
+2026-12-04T13:37:34.617982Z 01E [0;33mWARNING: Cache file does not exist                [0;m 
+2026-12-04T13:37:34.619537Z 01O [0;33mFailed to extract cache[0;m
+2026-12-04T13:37:34.749461Z 00O section_end:1796391454:restore_cache[0K
+2026-12-04T13:37:34.749805Z 00O+section_start:1796391454:step_script[0K
+2026-12-04T13:37:34.749811Z 00O+[0K[36;1mExecuting "step_script" stage of the job script[0;m[0;m
+2026-12-04T13:37:34.749818Z 00O [0KUsing effective pull policy of [if-not-present] for container mcr.microsoft.com/dotnet/sdk:8.0[0;m
+2026-12-04T13:37:34.766621Z 00O [0KUsing docker image sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 for mcr.microsoft.com/dotnet/sdk:8.0 with digest mcr.microsoft.com/dotnet/sdk@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 ...[0;m
+2026-12-04T13:37:35.086609Z 01O [32;1m$ cd api[0;m
+2026-12-04T13:37:35.086628Z 01O [32;1m$ dotnet restore --packages "$NUGET_PACKAGES"[0;m
+2026-12-04T13:37:35.553219Z 01O   Determining projects to restore...
+2026-12-04T13:37:39.562800Z 01O   Restored /builds/root/cicd-lab/api/Api.csproj (in 3.73 sec).
+2026-12-04T13:37:39.587304Z 01O [32;1m$ dotnet build --configuration Release --no-restore[0;m
+2026-12-04T13:37:41.683251Z 01O   Api -> /builds/root/cicd-lab/api/bin/Release/net8.0/Api.dll
+2026-12-04T13:37:41.693195Z 01O 
+2026-12-04T13:37:41.693780Z 01O Build succeeded.
+2026-12-04T13:37:41.693838Z 01O     0 Warning(s)
+2026-12-04T13:37:41.693847Z 01O     0 Error(s)
+2026-12-04T13:37:41.694419Z 01O 
+2026-12-04T13:37:41.694441Z 01O Time Elapsed 00:00:01.95
+2026-12-04T13:37:41.709126Z 01O [32;1m$ mkdir -p ../build-report[0;m
+2026-12-04T13:37:41.710216Z 01O [32;1m$ echo "Build date: $(date)" > ../build-report/info.txt[0;m
+2026-12-04T13:37:41.712699Z 01O [32;1m$ echo "Branch: $CI_COMMIT_REF_NAME" >> ../build-report/info.txt[0;m
+2026-12-04T13:37:41.712704Z 01O [32;1m$ echo "Commit: $CI_COMMIT_SHORT_SHA" >> ../build-report/info.txt[0;m
+2026-12-04T13:37:41.712706Z 01O [32;1m$ dotnet --version                    >> ../build-report/info.txt[0;m
+2026-12-04T13:37:41.804242Z 01O [32;1m$ cat ../build-report/info.txt[0;m
+2026-12-04T13:37:41.805110Z 01O Build date: Fri Dec  4 13:37:41 UTC 2026
+2026-12-04T13:37:41.805112Z 01O Branch: main
+2026-12-04T13:37:41.805112Z 01O Commit: f51950bf
+2026-12-04T13:37:41.805113Z 01O 8.0.428
+2026-12-04T13:37:41.967871Z 00O section_end:1796391461:step_script[0K
+2026-12-04T13:37:41.968364Z 00O+section_start:1796391461:archive_cache[0K
+2026-12-04T13:37:41.968373Z 00O+[0K[36;1mSaving cache for successful job[0;m[0;m
+2026-12-04T13:37:42.185474Z 01O [32;1mCreating cache main-protected...[0;m
+2026-12-04T13:37:42.227956Z 01E .nuget/packages/: found 1784 matching artifact files and directories[0;m 
+2026-12-04T13:37:42.227963Z 01E [0;33mWARNING: client/node_modules/: no matching files. Ensure that the artifact path is relative to the working directory (/builds/root/cicd-lab)[0;m 
+2026-12-04T13:37:42.362206Z 01E No URL provided, cache will not be uploaded to shared cache server. Cache will be stored only locally.[0;m 
+2026-12-04T13:37:42.367482Z 01O [32;1mCreated cache[0;m
+2026-12-04T13:37:42.529274Z 00O section_end:1796391462:archive_cache[0K
+2026-12-04T13:37:42.529768Z 00O+section_start:1796391462:upload_artifacts_on_success[0K
+2026-12-04T13:37:42.529778Z 00O+[0K[36;1mUploading artifacts for successful job[0;m[0;m
+2026-12-04T13:37:42.714050Z 01O [32;1mUploading artifacts...[0;m
+2026-12-04T13:37:42.747644Z 01E api/bin/: found 182 matching artifact files and directories[0;m 
+2026-12-04T13:37:42.747684Z 01E api/obj/: found 35 matching artifact files and directories[0;m 
+2026-12-04T13:37:42.747686Z 01E build-report/: found 2 matching artifact files and directories[0;m 
+2026-12-04T13:37:42.983014Z 01E Uploading artifacts as "archive" to coordinator... 201 Created[0;m  correlation_id[0;m=01M90MCSTWZVEQ3BXADV31ZMRR id[0;m=2 status[0;m=201 token[0;m=64_a93odh
+2026-12-04T13:37:43.117864Z 00O section_end:1796391463:upload_artifacts_on_success[0K
+2026-12-04T13:37:43.118578Z 00O+section_start:1796391463:cleanup_file_variables[0K
+2026-12-04T13:37:43.118592Z 00O+[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+2026-12-04T13:37:43.526161Z 00O section_end:1796391463:cleanup_file_variables[0K
+2026-12-04T13:37:43.653163Z 00O [32;1mJob succeeded[0;m

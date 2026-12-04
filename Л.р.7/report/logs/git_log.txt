@@ -1,0 +1,7 @@
+* 7c743db (origin/debug-pipeline, debug-pipeline) Fix typo: scipt -> script in node_lint
+* 0e09f07 Break pipeline on purpose: typo scipt instead of script
+* a3457d7 (HEAD -> main, origin/main) Add Docker build jobs and deploy stage (final pipeline)
+* f51950b Add CI for .NET and Node.js (build, test, artifacts, cache)
+* c7bd8d1 Fix .gitlab-ci.yml: quote script lines that contain ': '
+* 2196d59 Add initial .gitlab-ci.yml
+* 7e3ce40 Initial project structure: .NET API + Node.js client

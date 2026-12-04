@@ -1,0 +1,64 @@
+2026-12-04T13:37:58.977959Z 00O [0KRunning with gitlab-runner 19.6.2 (ea3e7b9e)[0;m
+2026-12-04T13:37:58.977970Z 00O [0K  on 3212fa28562d GMLXMJGFt, system ID: r_IqWWVEeuqclz[0;m
+2026-12-04T13:37:58.977971Z 00O [0K  UUID: 01a2413c-260f-7882-8685-6fae068c9032[0;m
+2026-12-04T13:37:58.977993Z 00O section_start:1796391478:prepare_executor[0K
+2026-12-04T13:37:58.977995Z 00O+[0K[36;1mPreparing the "docker" executor[0;m[0;m
+2026-12-04T13:37:58.985578Z 00O [0KUsing Docker executor with image node:20 ...[0;m
+2026-12-04T13:38:00.482365Z 00O [0KUsing effective pull policy of [if-not-present] for container node:20[0;m
+2026-12-04T13:38:00.506160Z 00O [0KUsing locally found image version due to "if-not-present" pull policy[0;m
+2026-12-04T13:38:00.506169Z 00O [0KUsing docker image sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5 for node:20 with digest node@sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5 ...[0;m
+2026-12-04T13:38:00.506174Z 00O section_end:1796391480:prepare_executor[0K
+2026-12-04T13:38:00.506300Z 00O+section_start:1796391480:prepare_script[0K
+2026-12-04T13:38:00.506303Z 00O+[0K[36;1mPreparing environment[0;m[0;m
+2026-12-04T13:38:00.522319Z 00O [0KUsing effective pull policy of [if-not-present] for container sha256:43fe0297f6289a77e2e7b5e941e4d67f0b8b993d90bc380750598d2889b1fec1[0;m
+2026-12-04T13:38:00.822618Z 01O Running on runner-gmlxmjgft-project-1-concurrent-1 via 3212fa28562d...
+2026-12-04T13:38:00.827785Z 01O Running on CPU: 13th Gen Intel(R) Core(TM) i5-13500HX (avx, avx2)
+2026-12-04T13:38:01.003210Z 00O section_end:1796391481:prepare_script[0K
+2026-12-04T13:38:01.003507Z 00O+section_start:1796391481:get_sources[0K
+2026-12-04T13:38:01.003512Z 00O+[0K[36;1mGetting source from Git repository[0;m[0;m
+2026-12-04T13:38:01.200462Z 01O [32;1mGitaly correlation ID: 01M90MD9H06A44N7RAZ4EVC58N[0;m
+2026-12-04T13:38:01.205378Z 01O [32;1mFetching changes with git depth set to 20...[0;m
+2026-12-04T13:38:01.207833Z 01O Reinitialized existing Git repository in /builds/root/cicd-lab/.git/
+2026-12-04T13:38:01.209855Z 01O [32;1mCreated fresh repository.[0;m
+2026-12-04T13:38:01.424565Z 01O [32;1mChecking out f51950bf as detached HEAD (ref is main)...[0;m
+2026-12-04T13:38:01.433463Z 01O Removing client/node_modules/
+2026-12-04T13:38:01.469611Z 01O 
+2026-12-04T13:38:01.469619Z 01O [32;1mSkipping Git submodules setup[0;m
+2026-12-04T13:38:01.612552Z 00O section_end:1796391481:get_sources[0K
+2026-12-04T13:38:01.612864Z 00O+section_start:1796391481:restore_cache[0K
+2026-12-04T13:38:01.612870Z 00O+[0K[36;1mRestoring cache[0;m[0;m
+2026-12-04T13:38:01.818146Z 01O [32;1mChecking cache for main-protected...[0;m
+2026-12-04T13:38:01.862269Z 01E No URL provided, cache will not be downloaded from shared cache server. Instead a local version of cache will be extracted.[0;m 
+2026-12-04T13:38:01.890560Z 01O [32;1mSuccessfully extracted cache[0;m
+2026-12-04T13:38:02.073743Z 00O section_end:1796391482:restore_cache[0K
+2026-12-04T13:38:02.074758Z 00O+section_start:1796391482:step_script[0K
+2026-12-04T13:38:02.074783Z 00O+[0K[36;1mExecuting "step_script" stage of the job script[0;m[0;m
+2026-12-04T13:38:02.074810Z 00O [0KUsing effective pull policy of [if-not-present] for container node:20[0;m
+2026-12-04T13:38:02.147533Z 00O [0KUsing docker image sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5 for node:20 with digest node@sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5 ...[0;m
+2026-12-04T13:38:02.471247Z 01O [32;1m$ cd client && npm install[0;m
+2026-12-04T13:38:03.113630Z 01O 
+2026-12-04T13:38:03.113640Z 01O up to date, audited 27 packages in 602ms
+2026-12-04T13:38:03.113641Z 01O 
+2026-12-04T13:38:03.113642Z 01O 6 packages are looking for funding
+2026-12-04T13:38:03.113648Z 01O   run `npm fund` for details
+2026-12-04T13:38:03.114692Z 01O 
+2026-12-04T13:38:03.114697Z 01O found 0 vulnerabilities
+2026-12-04T13:38:03.305721Z 00O section_end:1796391483:step_script[0K
+2026-12-04T13:38:03.306029Z 00O+section_start:1796391483:archive_cache[0K
+2026-12-04T13:38:03.306036Z 00O+[0K[36;1mSaving cache for successful job[0;m[0;m
+2026-12-04T13:38:03.511323Z 01O [32;1mCreating cache main-protected...[0;m
+2026-12-04T13:38:03.542989Z 01E [0;33mWARNING: .nuget/packages/: no matching files. Ensure that the artifact path is relative to the working directory (/builds/root/cicd-lab)[0;m 
+2026-12-04T13:38:03.544821Z 01E client/node_modules/: found 490 matching artifact files and directories[0;m 
+2026-12-04T13:38:03.559687Z 01E No URL provided, cache will not be uploaded to shared cache server. Cache will be stored only locally.[0;m 
+2026-12-04T13:38:03.559916Z 01O [32;1mCreated cache[0;m
+2026-12-04T13:38:03.671250Z 00O section_end:1796391483:archive_cache[0K
+2026-12-04T13:38:03.671547Z 00O+section_start:1796391483:upload_artifacts_on_success[0K
+2026-12-04T13:38:03.671553Z 00O+[0K[36;1mUploading artifacts for successful job[0;m[0;m
+2026-12-04T13:38:03.880692Z 01O [32;1mUploading artifacts...[0;m
+2026-12-04T13:38:03.917691Z 01E client/node_modules/: found 490 matching artifact files and directories[0;m 
+2026-12-04T13:38:04.064257Z 01E Uploading artifacts as "archive" to coordinator... 201 Created[0;m  correlation_id[0;m=01M90MDEGF9QFQQH0S378ZPK5C id[0;m=8 status[0;m=201 token[0;m=64_TKR4Lp
+2026-12-04T13:38:04.183838Z 00O section_end:1796391484:upload_artifacts_on_success[0K
+2026-12-04T13:38:04.183993Z 00O+section_start:1796391484:cleanup_file_variables[0K
+2026-12-04T13:38:04.183996Z 00O+[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+2026-12-04T13:38:04.467600Z 00O section_end:1796391484:cleanup_file_variables[0K
+2026-12-04T13:38:04.539198Z 00O [32;1mJob succeeded[0;m

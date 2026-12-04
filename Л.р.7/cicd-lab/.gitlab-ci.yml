@@ -1,0 +1,165 @@
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  ФІНАЛЬНИЙ .gitlab-ci.yml — повний pipeline для наскрізного проекту    ║
+# ║  Проект: .NET Web API + Node.js Client                                 ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+#
+# СХЕМА ВИКОНАННЯ:
+#
+#  git push
+#     │
+#     ▼
+#  STAGE: build  (jobs виконуються ПАРАЛЕЛЬНО)   dotnet_build | node_build
+#     ▼
+#  STAGE: test   (jobs виконуються ПАРАЛЕЛЬНО)   dotnet_test | node_test | node_lint
+#     ▼
+#  STAGE: docker (jobs виконуються ПАРАЛЕЛЬНО)   docker_build_api | docker_build_client
+#     ▼
+#  STAGE: deploy (тільки для гілки main)         deploy_staging
+
+# ── Порядок виконання stages ──────────────────────────────────────────────
+# Назви мають точно збігатись з тим що вказано у stage: полях jobs нижче
+stages:
+  - build    # компіляція і встановлення залежностей
+  - test     # тести, лінтинг
+  - docker   # збірка Docker images
+  - deploy   # розгортання (тільки для main гілки)
+
+# ── Глобальні змінні — доступні у ВСІХ jobs ──────────────────────────────
+variables:
+  # Шлях для збереження NuGet пакетів у папці проекту (щоб cache працював)
+  # $CI_PROJECT_DIR — абсолютний шлях де Runner клонував репозиторій
+  NUGET_PACKAGES:     "$CI_PROJECT_DIR/.nuget/packages"
+
+  # Папка для TLS сертифікатів Docker-in-Docker з'єднання
+  DOCKER_TLS_CERTDIR: "/certs"
+
+# ── Глобальний кеш — застосовується до всіх jobs ─────────────────────────
+cache:
+  # $CI_COMMIT_REF_SLUG — slug назви гілки (main, feature-login тощо)
+  # Кожна гілка має власний незалежний кеш
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .nuget/packages/       # NuGet пакети (dotnet restore)
+    - client/node_modules/   # npm пакети (npm install)
+
+# ╔══════════════════════════ STAGE: BUILD ═════════════════════════════════╗
+
+# ── Job: dotnet_build ─────────────────────────────────────────────────────
+dotnet_build:
+  stage: build                               # належить до stage build
+  image: mcr.microsoft.com/dotnet/sdk:8.0   # повний .NET SDK image
+  tags: [student]                            # виконати на Runner з тегом student
+  script:
+    - cd api                                        # перейти у папку проекту
+    - dotnet restore --packages "$NUGET_PACKAGES"   # завантажити NuGet пакети
+    - dotnet build --configuration Release --no-restore  # компілювати
+    - mkdir -p ../build-report                      # створити папку для звіту
+    - 'echo "Build date: $(date)" > ../build-report/info.txt' # записати
+    - 'echo "Branch: $CI_COMMIT_REF_NAME" >> ../build-report/info.txt' # дописати
+    - 'echo "Commit: $CI_COMMIT_SHORT_SHA" >> ../build-report/info.txt' # дописати
+    - dotnet --version                    >> ../build-report/info.txt   # версія SDK
+    - cat ../build-report/info.txt                                      # показати в лозі
+  artifacts:
+    # Ці файли GitLab збереже і надасть jobs що вказують dependencies: [dotnet_build]
+    paths: [api/bin/, api/obj/, build-report/]
+    expire_in: 1 hour   # через 1 год artifacts автоматично видаляться
+
+# ── Job: node_build ───────────────────────────────────────────────────────
+# Виконується ПАРАЛЕЛЬНО з dotnet_build (обидва у stage: build)
+node_build:
+  stage: build
+  image: node:20     # Node.js 20 LTS image
+  tags: [student]
+  script:
+    # && → виконати npm install тільки якщо cd client успішний
+    - cd client && npm install   # встановити npm залежності
+  artifacts:
+    paths: [client/node_modules/]   # зберегти папку з пакетами
+    expire_in: 1 hour
+
+# ╔══════════════════════════ STAGE: TEST ══════════════════════════════════╗
+
+# ── Job: dotnet_test ──────────────────────────────────────────────────────
+dotnet_test:
+  stage: test
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  tags: [student]
+  dependencies: [dotnet_build]   # скачати artifacts від dotnet_build
+  script:
+    # Перевірити що artifact info.txt дійшов від dotnet_build
+    - echo "=== Build Report ===" && cat build-report/info.txt
+    - cd api
+    # --no-build → використати вже скомпільовані файли з artifacts
+    - dotnet test --configuration Release --no-build --verbosity normal
+
+# ── Job: node_test ────────────────────────────────────────────────────────
+# Виконується ПАРАЛЕЛЬНО з dotnet_test і node_lint
+node_test:
+  stage: test
+  image: node:20
+  tags: [student]
+  dependencies: [node_build]   # скачати node_modules від node_build
+  script:
+    # npm test → виконує "test": "node test.js" з package.json
+    - cd client && npm test
+
+# ── Job: node_lint ────────────────────────────────────────────────────────
+node_lint:
+  stage: test
+  image: node:20
+  tags: [student]
+  script:
+    - 'cd client && npm run lint' # виконує "lint": "echo Linting... OK"
+  # allow_failure: true → якщо lint впав — pipeline НЕ вважається Failed
+  # Статус буде "Warning" (помаранчевий) замість "Failed" (червоний)
+  allow_failure: true
+
+# ╔══════════════════════════ STAGE: DOCKER ════════════════════════════════╗
+# ПРИМІТКА: якщо Runner використовує shell executor —
+# видаліть рядки image: та services: з обох jobs нижче
+
+# ── Job: docker_build_api ─────────────────────────────────────────────────
+docker_build_api:
+  stage: docker
+  image: docker:24               # Docker CLI image
+  services: [docker:24-dind]    # Docker-in-Docker daemon (потрібен для docker executor)
+  tags: [student]
+  script:
+    # Збираємо image з тегом що включає SHA коміту для унікальності версії
+    - docker build -t weather-api:$CI_COMMIT_SHORT_SHA ./api
+    - docker images | grep weather-api   # перевірити що image з'явився
+
+# ── Job: docker_build_client ──────────────────────────────────────────────
+# Виконується ПАРАЛЕЛЬНО з docker_build_api
+docker_build_client:
+  stage: docker
+  image: docker:24
+  services: [docker:24-dind]
+  tags: [student]
+  script:
+    - docker build -t weather-client:$CI_COMMIT_SHORT_SHA ./client
+    - docker images | grep weather-client
+
+# ╔══════════════════════════ STAGE: DEPLOY ════════════════════════════════╗
+
+# ── Job: deploy_staging ───────────────────────────────────────────────────
+deploy_staging:
+  stage: deploy
+  tags: [student]
+  only: [main]   # запускати ТІЛЬКИ для гілки main (не feature гілок)
+  dependencies: [dotnet_build, node_build]   # скачати artifacts для manifest
+  script:
+    - mkdir -p deployment   # створити папку для deployment файлів
+    # Генеруємо manifest — документ що фіксує що і коли було розгорнуто
+    - 'echo "Environment: staging" > deployment/manifest.txt' # перезаписати
+    - 'echo "Deploy date: $(date)" >> deployment/manifest.txt' # дописати
+    - 'echo "Branch: $CI_COMMIT_REF_NAME" >> deployment/manifest.txt'
+    - 'echo "Commit: $CI_COMMIT_SHA" >> deployment/manifest.txt' # повний SHA
+    - 'echo "Pipeline: $CI_PIPELINE_ID" >> deployment/manifest.txt'
+    - cat deployment/manifest.txt   # вивести у лог
+    - 'echo "Deploy: SIMULATED OK"' # у реальному проекті: ssh/kubectl/helm команди
+  artifacts:
+    paths: [deployment/]
+    expire_in: 7 days
+  environment:
+    name: staging

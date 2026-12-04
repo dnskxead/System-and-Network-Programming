@@ -1,0 +1,1 @@
+{"message":{"base":["jobs:hello_pipeline:script config should be a string or a nested array of strings up to 10 levels deep"]}}

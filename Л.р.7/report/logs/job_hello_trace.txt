@@ -1,0 +1,50 @@
+2026-12-04T13:37:13.901664Z 00O [0KRunning with gitlab-runner 19.6.2 (ea3e7b9e)[0;m
+2026-12-04T13:37:13.901677Z 00O [0K  on 3212fa28562d GMLXMJGFt, system ID: r_IqWWVEeuqclz[0;m
+2026-12-04T13:37:13.901678Z 00O [0K  UUID: 01a2413c-260f-7882-8685-6fae068c9032[0;m
+2026-12-04T13:37:13.901702Z 00O section_start:1796391433:prepare_executor[0K
+2026-12-04T13:37:13.901705Z 00O+[0K[36;1mPreparing the "docker" executor[0;m[0;m
+2026-12-04T13:37:13.919249Z 00O [32;1mUsing default image[0;m
+2026-12-04T13:37:13.919319Z 00O [0KUsing Docker executor with image alpine:latest ...[0;m
+2026-12-04T13:37:13.921011Z 00O [0KUsing helper image:  registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.6.2[0;m
+2026-12-04T13:37:13.921031Z 00O [0KUsing effective pull policy of [if-not-present] for container registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.6.2[0;m
+2026-12-04T13:37:13.922182Z 00O [0KPulling docker image registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.6.2 ...[0;m
+2026-12-04T13:37:15.130282Z 00O [0KUsing docker image sha256:43fe0297f6289a77e2e7b5e941e4d67f0b8b993d90bc380750598d2889b1fec1 for registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.6.2 with digest gitlab/gitlab-runner-helper@sha256:43fe0297f6289a77e2e7b5e941e4d67f0b8b993d90bc380750598d2889b1fec1 ...[0;m
+2026-12-04T13:37:16.578486Z 00O [32;1mUsing default image[0;m
+2026-12-04T13:37:16.578531Z 00O [0KUsing effective pull policy of [if-not-present] for container alpine:latest[0;m
+2026-12-04T13:37:16.596399Z 00O [0KUsing locally found image version due to "if-not-present" pull policy[0;m
+2026-12-04T13:37:16.596410Z 00O [0KUsing docker image sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc for alpine:latest with digest alpine@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc ...[0;m
+2026-12-04T13:37:16.596417Z 00O section_end:1796391436:prepare_executor[0K
+2026-12-04T13:37:16.596608Z 00O+section_start:1796391436:prepare_script[0K
+2026-12-04T13:37:16.596615Z 00O+[0K[36;1mPreparing environment[0;m[0;m
+2026-12-04T13:37:16.605493Z 00O [0KUsing effective pull policy of [if-not-present] for container sha256:43fe0297f6289a77e2e7b5e941e4d67f0b8b993d90bc380750598d2889b1fec1[0;m
+2026-12-04T13:37:16.841602Z 01O Running on runner-gmlxmjgft-project-1-concurrent-0 via 3212fa28562d...
+2026-12-04T13:37:16.844278Z 01O Running on CPU: 13th Gen Intel(R) Core(TM) i5-13500HX (avx, avx2)
+2026-12-04T13:37:16.964384Z 00O section_end:1796391436:prepare_script[0K
+2026-12-04T13:37:16.964595Z 00O+section_start:1796391436:get_sources[0K
+2026-12-04T13:37:16.964598Z 00O+[0K[36;1mGetting source from Git repository[0;m[0;m
+2026-12-04T13:37:17.148123Z 01O [32;1mGitaly correlation ID: 01M90MBXDPMPMW1FEXVNWVFWZ5[0;m
+2026-12-04T13:37:17.152458Z 01O [32;1mFetching changes with git depth set to 20...[0;m
+2026-12-04T13:37:17.155721Z 01O Initialized empty Git repository in /builds/root/cicd-lab/.git/
+2026-12-04T13:37:17.157442Z 01O [32;1mCreated fresh repository.[0;m
+2026-12-04T13:37:17.345986Z 01O [32;1mChecking out c7bd8d19 as detached HEAD (ref is main)...[0;m
+2026-12-04T13:37:17.392329Z 01O 
+2026-12-04T13:37:17.392336Z 01O [32;1mSkipping Git submodules setup[0;m
+2026-12-04T13:37:17.520635Z 00O section_end:1796391437:get_sources[0K
+2026-12-04T13:37:17.521539Z 00O+section_start:1796391437:step_script[0K
+2026-12-04T13:37:17.521551Z 00O+[0K[36;1mExecuting "step_script" stage of the job script[0;m[0;m
+2026-12-04T13:37:17.521559Z 00O [32;1mUsing default image[0;m
+2026-12-04T13:37:17.521591Z 00O [0KUsing effective pull policy of [if-not-present] for container alpine:latest[0;m
+2026-12-04T13:37:17.543392Z 00O [0KUsing docker image sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc for alpine:latest with digest alpine@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc ...[0;m
+2026-12-04T13:37:17.783995Z 01O [32;1m$ echo "Pipeline is working!"[0;m
+2026-12-04T13:37:17.784014Z 01O Pipeline is working!
+2026-12-04T13:37:17.784014Z 01O [32;1m$ echo "Current directory: $(pwd)"[0;m
+2026-12-04T13:37:17.784178Z 01O Current directory: /builds/root/cicd-lab
+2026-12-04T13:37:17.784180Z 01O [32;1m$ echo "Current user: $(whoami)"[0;m
+2026-12-04T13:37:17.784729Z 01O Current user: root
+2026-12-04T13:37:17.784732Z 01O [32;1m$ echo "Date: $(date)"[0;m
+2026-12-04T13:37:17.785464Z 01O Date: Fri Dec  4 13:37:17 UTC 2026
+2026-12-04T13:37:17.914090Z 00O section_end:1796391437:step_script[0K
+2026-12-04T13:37:17.914693Z 00O+section_start:1796391437:cleanup_file_variables[0K
+2026-12-04T13:37:17.914698Z 00O+[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+2026-12-04T13:37:18.216018Z 00O section_end:1796391438:cleanup_file_variables[0K
+2026-12-04T13:37:18.305848Z 00O [32;1mJob succeeded[0;m

@@ -1,0 +1,2 @@
+valid: False
+errors: ['jobs node_lint config should implement the script:, run:, or trigger: keyword']

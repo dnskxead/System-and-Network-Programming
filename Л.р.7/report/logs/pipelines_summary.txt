@@ -1,0 +1,33 @@
+pipeline #1 | ref=main | status=failed | duration=None s | commit=2196d59a
+pipeline #2 | ref=main | status=success | duration=4 s | commit=c7bd8d19
+   job #1   hello_pipeline       stage=build   success    4.7 s  (runner: student-runner)
+pipeline #3 | ref=main | status=success | duration=18 s | commit=f51950bf
+   job #2   dotnet_build         stage=build   success   12.0 s  (runner: student-runner)
+   job #3   node_build           stage=build   success    5.7 s  (runner: student-runner)
+   job #4   dotnet_test          stage=test    success    6.3 s  (runner: student-runner)
+   job #5   node_test            stage=test    success    5.1 s  (runner: student-runner)
+   job #6   node_lint            stage=test    success    5.3 s  (runner: student-runner)
+pipeline #4 | ref=main | status=success | duration=15 s | commit=f51950bf
+   job #7   dotnet_build         stage=build   success    9.0 s  (runner: student-runner)
+   job #8   node_build           stage=build   success    5.8 s  (runner: student-runner)
+   job #9   dotnet_test          stage=test    success    6.4 s  (runner: student-runner)
+   job #10  node_test            stage=test    success    5.2 s  (runner: student-runner)
+   job #11  node_lint            stage=test    success    5.5 s  (runner: student-runner)
+pipeline #5 | ref=main | status=success | duration=127 s | commit=a3457d7b
+   job #12  dotnet_build         stage=build   success    8.8 s  (runner: student-runner)
+   job #13  node_build           stage=build   success    5.4 s  (runner: student-runner)
+   job #14  dotnet_test          stage=test    success    6.4 s  (runner: student-runner)
+   job #15  node_test            stage=test    success    5.3 s  (runner: student-runner)
+   job #16  node_lint            stage=test    success    5.5 s  (runner: student-runner)
+   job #17  docker_build_api     stage=docker  success  106.2 s  (runner: student-runner)
+   job #18  docker_build_client  stage=docker  success   14.4 s  (runner: student-runner)
+   job #19  deploy_staging       stage=deploy  success    5.9 s  (runner: student-runner)
+pipeline #6 | ref=debug-pipeline | status=failed | duration=None s | commit=0e09f07b
+pipeline #7 | ref=debug-pipeline | status=success | duration=120 s | commit=7c743db1
+   job #20  dotnet_build         stage=build   success   11.5 s  (runner: student-runner)
+   job #21  node_build           stage=build   success    5.7 s  (runner: student-runner)
+   job #22  dotnet_test          stage=test    success    6.6 s  (runner: student-runner)
+   job #23  node_test            stage=test    success    5.5 s  (runner: student-runner)
+   job #24  node_lint            stage=test    success    5.6 s  (runner: student-runner)
+   job #25  docker_build_api     stage=docker  success  102.2 s  (runner: student-runner)
+   job #26  docker_build_client  stage=docker  success   15.9 s  (runner: student-runner)
