@@ -1,0 +1,13 @@
+=== tcpdump -nn -r real_capture.pcap (еталон) ===
+Усього пакетів : 118
+ICMP           : 52
+UDP            : 4
+TCP            : 62
+TCP з SYN      : 8
+TCP з FIN      : 8
+TCP з RST      : 0
+
+=== Sniffer (статистика) ===
+Пакетів: 118, байт: 20223, тривалість: 368.52 с (0.3 пакетів/с, 0.1 КБ/с)
+IPv4: TCP 62, UDP 4, ICMP 52, інші 0
+TCP-прапорці: SYN 8, FIN 8, RST 0

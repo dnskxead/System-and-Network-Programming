@@ -1,0 +1,24 @@
+1. ARP request
+2. ARP reply
+3. TCP SYN
+4. TCP SYN-ACK
+5. TCP ACK
+6. TCP PSH ACK HTTP
+7. TCP FIN ACK
+8. TCP RST
+9. TCP all flags (NS CWR ECE URG ACK PSH RST SYN FIN)
+10. UDP DNS query
+11. UDP DHCP broadcast
+12. ICMP echo request
+13. ICMP echo reply
+14. ICMP port unreachable
+15. ICMP time exceeded
+16. IPv4 with options (IHL=6)
+17. IPv4 first fragment MF
+18. IPv4 second fragment offset
+19. IPv4 bad header checksum
+20. IPv6 (not parsed)
+21. VLAN 802.1Q tagged UDP
+22. multicast SSDP
+23. truncated TCP header
+24. unknown EtherType 0x88CC LLDP

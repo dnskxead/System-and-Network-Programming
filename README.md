@@ -6,3 +6,4 @@
 | Гілка | Тема |
 |-------|------|
 | `lab1` | Процеси та потоки. Взаємодія між процесами. Memory-Mapped Files (WinAPI, C) |
+| `lab6` | Мережевий сніфер: raw-сокети, promiscuous mode, розбір Ethernet/IP/TCP/UDP (C, Winsock2) |

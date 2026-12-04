@@ -1,0 +1,1 @@
+Не вдалося відкрити файл "Z:\tmp\claude-1000\lab6\pcap\nonexistent.pcap"

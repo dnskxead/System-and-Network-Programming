@@ -1,0 +1,30 @@
+=== Аналіз файлу Z:\tmp\claude-1000\lab6\pcap\real_capture.pcap ===
+Тип каналу (linktype): 1 (Ethernet)
+
+#11  14:47:53.553  довжина=94 байт
+[ETHER] SRC=E0:2E:0B:E2:E2:44  DST=00:EB:D8:CD:C7:D4  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.68.59  DST=8.8.8.8  TTL=64  HDR=20  TOTAL=80  PROTO=UDP(17)  ID=14819  FLAGS=-  OFFSET=0  CSUM=ok
+[UDP] 42510 -> 53(DNS)  LENGTH=60  CHECKSUM=0x1541
+---------------------------------------------------------
+#12  14:47:53.612  довжина=114 байт
+[ETHER] SRC=00:EB:D8:CD:C7:D4  DST=E0:2E:0B:E2:E2:44  TYPE=0x0800 (IPv4)
+[IP] SRC=8.8.8.8  DST=192.168.68.59  TTL=119  HDR=20  TOTAL=100  PROTO=UDP(17)  ID=63324  FLAGS=-  OFFSET=0  CSUM=ok
+[UDP] 53(DNS) -> 42510  LENGTH=80  CHECKSUM=0xDC1C
+---------------------------------------------------------
+#70  14:51:54.972  довжина=94 байт
+[ETHER] SRC=E0:2E:0B:E2:E2:44  DST=00:EB:D8:CD:C7:D4  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.68.59  DST=8.8.8.8  TTL=64  HDR=20  TOTAL=80  PROTO=UDP(17)  ID=27598  FLAGS=-  OFFSET=0  CSUM=ok
+[UDP] 35541 -> 53(DNS)  LENGTH=60  CHECKSUM=0x1541
+---------------------------------------------------------
+#71  14:51:55.020  довжина=114 байт
+[ETHER] SRC=00:EB:D8:CD:C7:D4  DST=E0:2E:0B:E2:E2:44  TYPE=0x0800 (IPv4)
+[IP] SRC=8.8.8.8  DST=192.168.68.59  TTL=107  HDR=20  TOTAL=100  PROTO=UDP(17)  ID=19464  FLAGS=-  OFFSET=0  CSUM=ok
+[UDP] 53(DNS) -> 35541  LENGTH=80  CHECKSUM=0xBB65
+---------------------------------------------------------
+
+=============== СТАТИСТИКА ===============
+Пакетів: 118, байт: 20223, тривалість: 368.52 с (0.3 пакетів/с, 0.1 КБ/с)
+Ethernet: IPv4 118, ARP 0, IPv6 0, інші 0
+IPv4: TCP 62, UDP 4, ICMP 52, інші 0
+TCP-прапорці: SYN 8, FIN 8, RST 0
+Помилкових контрольних сум IP: 0, обрізаних пакетів: 0

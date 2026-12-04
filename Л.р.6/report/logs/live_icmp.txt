@@ -1,0 +1,48 @@
+=== Мережевий сніфер (raw-сокет, SIO_RCVALL) ===
+WSAStartup: Winsock 2.2
+Знайдено адрес: 5; вибрано інтерфейс 192.168.68.59
+socket(AF_INET, SOCK_RAW, 1): сирий сокет створено
+bind: сокет прив'язано до 192.168.68.59
+ioctlsocket(SIO_RCVALL) пропущено (--no-rcvall): приймаються лише пакети, адресовані сокету
+Пакети зберігаються у Z:\tmp\claude-1000\lab6\pcap\live_icmp.pcap (LINKTYPE_RAW)
+Примітка: raw-сокет Windows повертає пакет, що починається з IP-заголовка, без Ethernet-кадру;
+         рядок [ETHER*] - MAC-адреси відновлені (адаптер, ARP-кеш, MAC шлюзу, multicast).
+Перехоплення розпочато (Ctrl+C - зупинити)...
+
+#1  14:59:37.513  довжина=84 байт
+[ETHER*] SRC=00:EB:D8:CD:C7:D4 (MAC шлюзу)  DST=E0:2E:0B:E2:E2:44 (адаптер)  TYPE=0x0800 (IPv4)
+[IP] SRC=8.8.8.8  DST=192.168.68.59  TTL=119  HDR=20  TOTAL=84  PROTO=ICMP(1)  ID=0  FLAGS=-  OFFSET=0  CSUM=ok
+[ICMP] TYPE=0 (Echo Reply)  CODE=0  ID=713  SEQ=1
+---------------------------------------------------------
+#2  14:59:38.513  довжина=84 байт
+[ETHER*] SRC=00:EB:D8:CD:C7:D4 (MAC шлюзу)  DST=E0:2E:0B:E2:E2:44 (адаптер)  TYPE=0x0800 (IPv4)
+[IP] SRC=8.8.8.8  DST=192.168.68.59  TTL=119  HDR=20  TOTAL=84  PROTO=ICMP(1)  ID=0  FLAGS=-  OFFSET=0  CSUM=ok
+[ICMP] TYPE=0 (Echo Reply)  CODE=0  ID=713  SEQ=2
+---------------------------------------------------------
+#3  14:59:39.516  довжина=84 байт
+[ETHER*] SRC=00:EB:D8:CD:C7:D4 (MAC шлюзу)  DST=E0:2E:0B:E2:E2:44 (адаптер)  TYPE=0x0800 (IPv4)
+[IP] SRC=8.8.8.8  DST=192.168.68.59  TTL=119  HDR=20  TOTAL=84  PROTO=ICMP(1)  ID=0  FLAGS=-  OFFSET=0  CSUM=ok
+[ICMP] TYPE=0 (Echo Reply)  CODE=0  ID=713  SEQ=3
+---------------------------------------------------------
+#4  14:59:40.515  довжина=84 байт
+[ETHER*] SRC=00:EB:D8:CD:C7:D4 (MAC шлюзу)  DST=E0:2E:0B:E2:E2:44 (адаптер)  TYPE=0x0800 (IPv4)
+[IP] SRC=8.8.8.8  DST=192.168.68.59  TTL=119  HDR=20  TOTAL=84  PROTO=ICMP(1)  ID=0  FLAGS=-  OFFSET=0  CSUM=ok
+[ICMP] TYPE=0 (Echo Reply)  CODE=0  ID=713  SEQ=4
+---------------------------------------------------------
+#5  14:59:40.527  довжина=84 байт
+[ETHER*] SRC=00:EB:D8:CD:C7:D4 (ARP-кеш)  DST=E0:2E:0B:E2:E2:44 (адаптер)  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.68.1  DST=192.168.68.59  TTL=64  HDR=20  TOTAL=84  PROTO=ICMP(1)  ID=2501  FLAGS=-  OFFSET=0  CSUM=ok
+[ICMP] TYPE=0 (Echo Reply)  CODE=0  ID=714  SEQ=1
+---------------------------------------------------------
+#6  14:59:41.520  довжина=84 байт
+[ETHER*] SRC=00:EB:D8:CD:C7:D4 (ARP-кеш)  DST=E0:2E:0B:E2:E2:44 (адаптер)  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.68.1  DST=192.168.68.59  TTL=64  HDR=20  TOTAL=84  PROTO=ICMP(1)  ID=2571  FLAGS=-  OFFSET=0  CSUM=ok
+[ICMP] TYPE=0 (Echo Reply)  CODE=0  ID=714  SEQ=2
+---------------------------------------------------------
+
+=============== СТАТИСТИКА ===============
+Пакетів: 6, байт: 504, тривалість: 12.00 с (0.5 пакетів/с, 0.0 КБ/с)
+Ethernet: IPv4 6, ARP 0, IPv6 0, інші 0
+IPv4: TCP 0, UDP 0, ICMP 6, інші 0
+TCP-прапорці: SYN 0, FIN 0, RST 0
+Помилкових контрольних сум IP: 0, обрізаних пакетів: 0

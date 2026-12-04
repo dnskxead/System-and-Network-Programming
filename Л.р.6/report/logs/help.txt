@@ -1,0 +1,8 @@
+Sniffer - мережевий сніфер на WinAPI та Winsock2
+
+  Sniffer [--iface IP | --index N] [--count N] [--seconds N] [--proto tcp|udp|icmp|arp] [--hex N] [--log файл] [--save файл.pcap] [--quiet]
+          live-перехоплення raw-сокетом (потрібні права адміністратора)
+          діагностика: --raw-proto N (протокол сокета, за замовчуванням 0 = IPPROTO_IP), --no-rcvall (без SIO_RCVALL)
+  Sniffer --list                     показати інтерфейси та IP-адреси
+  Sniffer --pcap файл.pcap [--count N] [--proto ...] [--hex N] [--log файл] [--quiet]
+          офлайн-аналіз файлу libpcap з Ethernet-кадрами (з Wireshark/tcpdump)

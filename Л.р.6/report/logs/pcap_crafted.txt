@@ -1,0 +1,140 @@
+=== Аналіз файлу Z:\tmp\claude-1000\lab6\pcap\crafted.pcap ===
+Тип каналу (linktype): 1 (Ethernet)
+
+#1  14:06:40.137  довжина=42 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=FF:FF:FF:FF:FF:FF  TYPE=0x0806 (ARP)
+[ARP] REQUEST: хто має 192.168.0.1? Повідомити 192.168.0.10 (AA:BB:CC:00:00:01)
+---------------------------------------------------------
+#2  14:06:40.274  довжина=42 байт
+[ETHER] SRC=AA:BB:CC:00:00:02  DST=AA:BB:CC:00:00:01  TYPE=0x0806 (ARP)
+[ARP] REPLY: 192.168.0.1 має MAC AA:BB:CC:00:00:02 (відповідь для 192.168.0.10 / AA:BB:CC:00:00:01)
+---------------------------------------------------------
+#3  14:06:40.411  довжина=66 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=142.251.1.100  TTL=64  HDR=20  TOTAL=52  PROTO=TCP(6)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[TCP] 53214 -> 443(HTTPS)  FLAGS=SYN  SEQ=1000  ACK=0  WIN=64240  HDR=32
+---------------------------------------------------------
+#4  14:06:40.548  довжина=54 байт
+[ETHER] SRC=AA:BB:CC:00:00:02  DST=AA:BB:CC:00:00:01  TYPE=0x0800 (IPv4)
+[IP] SRC=142.251.1.100  DST=192.168.0.10  TTL=64  HDR=20  TOTAL=40  PROTO=TCP(6)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[TCP] 443(HTTPS) -> 53214  FLAGS=SYN ACK  SEQ=5000  ACK=1001  WIN=64240  HDR=20
+---------------------------------------------------------
+#5  14:06:40.685  довжина=54 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=142.251.1.100  TTL=64  HDR=20  TOTAL=40  PROTO=TCP(6)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[TCP] 53214 -> 443(HTTPS)  FLAGS=ACK  SEQ=1001  ACK=5001  WIN=64240  HDR=20
+---------------------------------------------------------
+#6  14:06:40.822  довжина=91 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=93.184.216.34  TTL=64  HDR=20  TOTAL=77  PROTO=TCP(6)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[TCP] 51000 -> 80(HTTP)  FLAGS=ACK PSH  SEQ=2000  ACK=3000  WIN=64240  HDR=20
+[DATA] перші 16 з 37 байт корисного навантаження:
+       0000  47 45 54 20 2F 20 48 54 54 50 2F 31 2E 31 0D 0A  GET / HTTP/1.1..
+---------------------------------------------------------
+#7  14:06:40.959  довжина=54 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=142.251.1.100  TTL=64  HDR=20  TOTAL=40  PROTO=TCP(6)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[TCP] 53214 -> 443(HTTPS)  FLAGS=ACK FIN  SEQ=1100  ACK=5100  WIN=64240  HDR=20
+---------------------------------------------------------
+#8  14:06:41.096  довжина=54 байт
+[ETHER] SRC=AA:BB:CC:00:00:02  DST=AA:BB:CC:00:00:01  TYPE=0x0800 (IPv4)
+[IP] SRC=142.251.1.100  DST=192.168.0.10  TTL=64  HDR=20  TOTAL=40  PROTO=TCP(6)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[TCP] 443(HTTPS) -> 53214  FLAGS=RST  SEQ=5100  ACK=0  WIN=64240  HDR=20
+---------------------------------------------------------
+#9  14:06:41.233  довжина=54 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=10.0.0.5  DST=10.0.0.6  TTL=64  HDR=20  TOTAL=40  PROTO=TCP(6)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[TCP] 1234 -> 22(SSH)  FLAGS=SYN ACK FIN RST PSH URG ECE CWR NS  SEQ=1  ACK=2  WIN=64240  HDR=20
+---------------------------------------------------------
+#10  14:06:41.370  довжина=71 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=8.8.8.8  TTL=64  HDR=20  TOTAL=57  PROTO=UDP(17)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[UDP] 55678 -> 53(DNS)  LENGTH=37  CHECKSUM=0x0000
+[DATA] перші 16 з 29 байт корисного навантаження:
+       0000  12 34 01 00 00 01 00 00 00 00 00 00 07 65 78 61  .4...........exa
+---------------------------------------------------------
+#11  14:06:41.507  довжина=66 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=FF:FF:FF:FF:FF:FF  TYPE=0x0800 (IPv4)
+[IP] SRC=0.0.0.0  DST=255.255.255.255  TTL=64  HDR=20  TOTAL=52  PROTO=UDP(17)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[UDP] 68(DHCP) -> 67(DHCP)  LENGTH=32  CHECKSUM=0x0000
+[DATA] перші 16 з 24 байт корисного навантаження:
+       0000  01 01 06 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+---------------------------------------------------------
+#12  14:06:41.644  довжина=50 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=8.8.8.8  TTL=64  HDR=20  TOTAL=36  PROTO=ICMP(1)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[ICMP] TYPE=8 (Echo Request)  CODE=0  ID=1  SEQ=1
+---------------------------------------------------------
+#13  14:06:41.781  довжина=50 байт
+[ETHER] SRC=AA:BB:CC:00:00:02  DST=AA:BB:CC:00:00:01  TYPE=0x0800 (IPv4)
+[IP] SRC=8.8.8.8  DST=192.168.0.10  TTL=117  HDR=20  TOTAL=36  PROTO=ICMP(1)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[ICMP] TYPE=0 (Echo Reply)  CODE=0  ID=1  SEQ=1
+---------------------------------------------------------
+#14  14:06:41.918  довжина=46 байт
+[ETHER] SRC=AA:BB:CC:00:00:02  DST=AA:BB:CC:00:00:01  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.1  DST=192.168.0.10  TTL=64  HDR=20  TOTAL=32  PROTO=ICMP(1)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[ICMP] TYPE=3 (Destination Unreachable: Port)  CODE=3
+---------------------------------------------------------
+#15  14:06:42.055  довжина=46 байт
+[ETHER] SRC=AA:BB:CC:00:00:02  DST=AA:BB:CC:00:00:01  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.1  DST=192.168.0.10  TTL=64  HDR=20  TOTAL=32  PROTO=ICMP(1)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[ICMP] TYPE=11 (Time Exceeded: TTL)  CODE=0
+---------------------------------------------------------
+#16  14:06:42.192  довжина=49 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=192.168.0.20  TTL=64  HDR=24  TOTAL=35  PROTO=UDP(17)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[UDP] 1000 -> 2000  LENGTH=11  CHECKSUM=0x0000
+[DATA] перші 3 з 3 байт корисного навантаження:
+       0000  6F 70 74                                         opt
+---------------------------------------------------------
+#17  14:06:42.329  довжина=82 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=192.168.0.20  TTL=64  HDR=20  TOTAL=68  PROTO=UDP(17)  ID=777  FLAGS=MF  OFFSET=0  CSUM=ok
+[UDP] 5000 -> 6000  LENGTH=48  CHECKSUM=0x0000
+[DATA] перші 16 з 40 байт корисного навантаження:
+       0000  78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78  xxxxxxxxxxxxxxxx
+---------------------------------------------------------
+#18  14:06:42.466  довжина=74 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=192.168.0.20  TTL=64  HDR=20  TOTAL=60  PROTO=UDP(17)  ID=777  FLAGS=-  OFFSET=40  CSUM=ok
+[IP] це не перший фрагмент: заголовок транспортного рівня відсутній
+---------------------------------------------------------
+#19  14:06:42.603  довжина=54 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=192.168.0.30  TTL=64  HDR=20  TOTAL=40  PROTO=TCP(6)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ПОМИЛКА
+[TCP] 1 -> 2  FLAGS=SYN  SEQ=3  ACK=4  WIN=64240  HDR=20
+---------------------------------------------------------
+#20  14:06:42.740  довжина=62 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=33:33:00:00:00:01  TYPE=0x86DD (IPv6)
+[IPv6] SRC=fe80::1  DST=ff02::1  NEXT=58 (інший)  HOPLIMIT=255  PAYLOAD=8  (розбір IPv6 не виконується)
+---------------------------------------------------------
+#21  14:06:42.877  довжина=50 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=10.1.1.1  DST=10.1.1.2  TTL=64  HDR=20  TOTAL=32  PROTO=UDP(17)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[UDP] 4000 -> 5353(mDNS)  LENGTH=12  CHECKSUM=0x0000
+[DATA] перші 4 з 4 байт корисного навантаження:
+       0000  6D 64 6E 73                                      mdns
+---------------------------------------------------------
+#22  14:06:43.014  довжина=63 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=01:00:5E:7F:FF:FA  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=239.255.255.250  TTL=4  HDR=20  TOTAL=49  PROTO=UDP(17)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[UDP] 50000 -> 1900(SSDP)  LENGTH=29  CHECKSUM=0x0000
+[DATA] перші 16 з 21 байт корисного навантаження:
+       0000  4D 2D 53 45 41 52 43 48 20 2A 20 48 54 54 50 2F  M-SEARCH * HTTP/
+---------------------------------------------------------
+#23  14:06:43.151  довжина=40 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=AA:BB:CC:00:00:02  TYPE=0x0800 (IPv4)
+[IP] SRC=192.168.0.10  DST=192.168.0.40  TTL=64  HDR=20  TOTAL=26  PROTO=TCP(6)  ID=1  FLAGS=DF  OFFSET=0  CSUM=ok
+[TCP] заголовок обрізано (6 байт)
+---------------------------------------------------------
+#24  14:06:43.288  довжина=37 байт
+[ETHER] SRC=AA:BB:CC:00:00:01  DST=01:80:C2:00:00:0E  TYPE=0x88CC (інший)
+[ETHER] тип 0x88CC не розбирається
+---------------------------------------------------------
+
+=============== СТАТИСТИКА ===============
+Пакетів: 24, байт: 1351, тривалість: 3.15 с (7.6 пакетів/с, 0.4 КБ/с)
+Ethernet: IPv4 20, ARP 2, IPv6 1, інші 1
+IPv4: TCP 9, UDP 7, ICMP 4, інші 0
+TCP-прапорці: SYN 4, FIN 2, RST 2
+Помилкових контрольних сум IP: 1, обрізаних пакетів: 1

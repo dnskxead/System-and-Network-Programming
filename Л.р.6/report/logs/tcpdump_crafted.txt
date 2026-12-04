@@ -1,0 +1,51 @@
+reading from file /home/denys/Навчання/3курс/1семестр/Системне та мережне програмування/Лаби/Л.р.6/pcap/crafted.pcap, link-type EN10MB (Ethernet), snapshot length 65535
+14:06:40.137000 aa:bb:cc:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 192.168.0.1 tell 192.168.0.10, length 28
+14:06:40.274000 aa:bb:cc:00:00:02 > aa:bb:cc:00:00:01, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Reply 192.168.0.1 is-at aa:bb:cc:00:00:02, length 28
+14:06:40.411000 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto TCP (6), length 52)
+    192.168.0.10.53214 > 142.251.1.100.443: Flags [S], cksum 0x0000 (incorrect -> 0x4d8c), seq 1000, win 64240, options [mss 1460,nop,wscale 8,sackOK,nop,nop], length 0
+14:06:40.548000 aa:bb:cc:00:00:02 > aa:bb:cc:00:00:01, ethertype IPv4 (0x0800), length 54: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto TCP (6), length 40)
+    142.251.1.100.443 > 192.168.0.10.53214: Flags [S.], cksum 0x0000 (incorrect -> 0x7ac5), seq 5000, ack 1001, win 64240, length 0
+14:06:40.685000 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 54: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto TCP (6), length 40)
+    192.168.0.10.53214 > 142.251.1.100.443: Flags [.], cksum 0x0000 (incorrect -> 0x7ac6), ack 1, win 64240, length 0
+14:06:40.822000 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 91: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto TCP (6), length 77)
+    192.168.0.10.51000 > 93.184.216.34.80: Flags [P.], cksum 0x0000 (incorrect -> 0x9a73), seq 2000:2037, ack 3000, win 64240, length 37: HTTP, length: 37
+	GET / HTTP/1.1
+	Host: example.com
+	
+14:06:40.959000 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 54: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto TCP (6), length 40)
+    192.168.0.10.53214 > 142.251.1.100.443: Flags [F.], cksum 0x0000 (incorrect -> 0x79ff), seq 100, ack 100, win 64240, length 0
+14:06:41.096000 aa:bb:cc:00:00:02 > aa:bb:cc:00:00:01, ethertype IPv4 (0x0800), length 54: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto TCP (6), length 40)
+    142.251.1.100.443 > 192.168.0.10.53214: Flags [R], cksum 0x0000 (incorrect -> 0x7e58), seq 5100, win 64240, length 0
+14:06:41.233000 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 54: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto TCP (6), length 40)
+    10.0.0.5.1234 > 10.0.0.6.22: Flags [FSRP.UEW], cksum 0x0000 (incorrect -> 0x99ff), seq 1, ack 2, win 64240, urg 0, length 0
+14:06:41.370000 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 71: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto UDP (17), length 57)
+    192.168.0.10.55678 > 8.8.8.8.53: 4660+ A? example.com. (29)
+14:06:41.507000 aa:bb:cc:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto UDP (17), length 52)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request [|bootp]
+14:06:41.644001 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 50: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto ICMP (1), length 36)
+    192.168.0.10 > 8.8.8.8: ICMP echo request, id 1, seq 1, length 16 (wrong icmp cksum 0 (->6668)!)
+14:06:41.781001 aa:bb:cc:00:00:02 > aa:bb:cc:00:00:01, ethertype IPv4 (0x0800), length 50: (tos 0x0, ttl 117, id 1, offset 0, flags [DF], proto ICMP (1), length 36)
+    8.8.8.8 > 192.168.0.10: ICMP echo reply, id 1, seq 1, length 16 (wrong icmp cksum 0 (->6e68)!)
+14:06:41.918001 aa:bb:cc:00:00:02 > aa:bb:cc:00:00:01, ethertype IPv4 (0x0800), length 46: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto ICMP (1), length 32)
+    192.168.0.1 > 192.168.0.10:  [|icmp]
+14:06:42.055001 aa:bb:cc:00:00:02 > aa:bb:cc:00:00:01, ethertype IPv4 (0x0800), length 46: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto ICMP (1), length 32)
+    192.168.0.1 > 192.168.0.10:  [|icmp]
+14:06:42.192001 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 49: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto UDP (17), length 35, options (NOP,NOP,NOP,EOL))
+    192.168.0.10.1000 > 192.168.0.20.2000: UDP, length 3
+14:06:42.329001 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 82: (tos 0x0, ttl 64, id 777, offset 0, flags [+], proto UDP (17), length 68)
+    192.168.0.10.5000 > 192.168.0.20.6000: UDP, length 40
+14:06:42.466001 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 64, id 777, offset 40, flags [none], proto UDP (17), length 60)
+    192.168.0.10 > 192.168.0.20: ip-proto-17
+14:06:42.603001 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 54: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto TCP (6), length 40, bad cksum ab62 (->b956)!)
+    192.168.0.10.1 > 192.168.0.30.2: Flags [S], cksum 0x0000 (incorrect -> 0x336f), seq 3, win 64240, length 0
+14:06:42.740001 aa:bb:cc:00:00:01 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 62: (hlim 255, next-header ICMPv6 (58), payload length 8) fe80::1 > ff02::1: [bad icmp6 cksum 0x0000 -> 0x8237!] ICMP6, echo request, id 0, seq 0
+14:06:42.877001 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype 802.1Q (0x8100), length 50: vlan 100, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto UDP (17), length 32)
+    10.1.1.1.4000 > 10.1.1.2.5353: domain [length 4 < 12] (invalid)
+14:06:43.014001 aa:bb:cc:00:00:01 > 01:00:5e:7f:ff:fa, ethertype IPv4 (0x0800), length 63: (tos 0x0, ttl 4, id 1, offset 0, flags [DF], proto UDP (17), length 49)
+    192.168.0.10.50000 > 239.255.255.250.1900: UDP, length 21
+14:06:43.151001 aa:bb:cc:00:00:01 > aa:bb:cc:00:00:02, ethertype IPv4 (0x0800), length 40: (tos 0x0, ttl 64, id 1, offset 0, flags [DF], proto TCP (6), length 26)
+    192.168.0.10.80 > 192.168.0.40.443:  [|tcp]
+14:06:43.288002 aa:bb:cc:00:00:01 > 01:80:c2:00:00:0e, ethertype LLDP (0x88cc), length 37: LLDP, length 23
+	Chassis ID TLV (1), length 7
+	  Subtype MAC address (4): 00:00:00:00:00:00
+	End TLV (0), length 0
