@@ -1,0 +1,63 @@
+КРОК 1 (п.4): початковий стан автозавантаження
+
+==============================================================================
+ Автозавантаження (RegOpenKeyEx / RegEnumValue / RegCloseKey)
+==============================================================================
+№ Джерело Ім'я параметра Шлях до програми
+------------------------------------------------------------------------------------------
+1   HKLM [64-біт] SecurityHealth           C:\windows\system32\SecurityHealthSystray.exe    [Run]
+2   HKLM [64-біт] VendorUpdater            "C:\Program Files\Vendor\updater.exe" /silent    [Run]
+3   HKLM [32-біт] LegacyTool               C:\Program Files (x86)\Legacy\tool.exe    [Run]
+4   HKLM [64-біт] FinishSetup              C:\Setup\finish.exe    [RunOnce]
+    HKLM [32-біт] ключ "RunOnce": порожній
+5   HKLM [64-біт] winemenubuilder          C:\windows\system32\winemenubuilder.exe -a -r    [RunServices]
+    HKLM [32-біт] ключ "RunServices": порожній
+    HKLM [64-біт] ключ "RunServicesOnce": порожній
+    HKLM [32-біт] ключ "RunServicesOnce": порожній
+    HKLM [64-біт] ключ "Policies\Explorer\Run": немає (код 2: Файл не знайдено.)
+    HKLM [32-біт] ключ "Policies\Explorer\Run": немає (код 2: Файл не знайдено.)
+6   HKCU         OneDrive                 "C:\Users\denys\AppData\Local\Microsoft\OneDrive\OneDrive.exe" /background    [Run]
+7   HKCU         CleanupTemp              C:\Windows\System32\cleanmgr.exe /autoclean    [RunOnce]
+    HKCU         ключ "Policies\Explorer\Run": немає (код 2: Файл не знайдено.)
+------------------------------------------------------------------------------------------
+Усього записів: 7
+
+==============================================================================
+ КРОК 2 (п.5): додавання програми в HKCU\...\Run
+==============================================================================
+RegCreateKeyEx: ключ HKCU\Software\Microsoft\Windows\CurrentVersion\Run уже існував (відкрито)
+RegSetValueEx: записано "MyAutoStartApp" (REG_SZ) = "C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE"
+
+КРОК 3 (п.6): повторне читання ключів
+
+==============================================================================
+ Автозавантаження (RegOpenKeyEx / RegEnumValue / RegCloseKey)
+==============================================================================
+№ Джерело Ім'я параметра Шлях до програми
+------------------------------------------------------------------------------------------
+1   HKLM [64-біт] SecurityHealth           C:\windows\system32\SecurityHealthSystray.exe    [Run]
+2   HKLM [64-біт] VendorUpdater            "C:\Program Files\Vendor\updater.exe" /silent    [Run]
+3   HKLM [32-біт] LegacyTool               C:\Program Files (x86)\Legacy\tool.exe    [Run]
+4   HKLM [64-біт] FinishSetup              C:\Setup\finish.exe    [RunOnce]
+    HKLM [32-біт] ключ "RunOnce": порожній
+5   HKLM [64-біт] winemenubuilder          C:\windows\system32\winemenubuilder.exe -a -r    [RunServices]
+    HKLM [32-біт] ключ "RunServices": порожній
+    HKLM [64-біт] ключ "RunServicesOnce": порожній
+    HKLM [32-біт] ключ "RunServicesOnce": порожній
+    HKLM [64-біт] ключ "Policies\Explorer\Run": немає (код 2: Файл не знайдено.)
+    HKLM [32-біт] ключ "Policies\Explorer\Run": немає (код 2: Файл не знайдено.)
+6   HKCU         MyAutoStartApp           "C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE"    [Run]
+7   HKCU         OneDrive                 "C:\Users\denys\AppData\Local\Microsoft\OneDrive\OneDrive.exe" /background    [Run]
+8   HKCU         CleanupTemp              C:\Windows\System32\cleanmgr.exe /autoclean    [RunOnce]
+    HKCU         ключ "Policies\Explorer\Run": немає (код 2: Файл не знайдено.)
+------------------------------------------------------------------------------------------
+Усього записів: 8
+
+==============================================================================
+ КРОК 4 (п.6): перевірка наявності та значення запису
+==============================================================================
+Перевірка (RegQueryValueEx):
+   запис присутній   : так
+   тип               : REG_SZ
+   значення          : "C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE"
+   збігається з вхідним шляхом: так

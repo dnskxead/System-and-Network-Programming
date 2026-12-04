@@ -1,0 +1,10 @@
+
+==============================================================================
+ Пошук по реєстру (RegEnumKeyEx + RegEnumValue), аналог Ctrl+F у RegEdit
+==============================================================================
+Шукаємо "MyAutoStart" у HKCU (імена ключів, імена параметрів, рядкові дані; максимум 100 збігів)
+
+[параметр] HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
+             MyAutoStartApp = "C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE"
+
+Знайдено збігів: 1

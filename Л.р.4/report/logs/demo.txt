@@ -1,0 +1,25 @@
+
+==============================================================================
+ Операції з реєстром (аналог дій RegEdit): HKCU\Software\LabRegistry\Demo
+==============================================================================
+1. RegCreateKeyEx: ключ HKCU\Software\LabRegistry\Demo створено
+2. RegSetValueEx: створено параметри (SZ, EXPAND_SZ, DWORD, QWORD, BINARY, MULTI_SZ)
+3. Читання (RegEnumValue / RegQueryValueEx):
+     (за замовч.) REG_SZ         значення за замовчуванням
+     Big          REG_QWORD      0x1122334455667788 (1234605616436508552)
+     Bytes        REG_BINARY     DE AD BE EF 00 01  (6 байт)
+     List         REG_MULTI_SZ   перший | другий | третій
+     Number       REG_DWORD      0x00000005 (5)
+     Path         REG_EXPAND_SZ  %SystemRoot%\notepad.exe
+     Text         REG_SZ         Привіт, реєстр!
+4. Редагування: Number тепер = 0x0000000A (10); Text тепер = "Текст змінено"
+5. Підключі (RegEnumKeyEx): Sub1
+6. RegDeleteValue("Bytes"): видалено
+   Параметри після видалення:
+     (за замовч.) REG_SZ         значення за замовчуванням
+     Big          REG_QWORD      0x1122334455667788 (1234605616436508552)
+     List         REG_MULTI_SZ   перший | другий | третій
+     Number       REG_DWORD      0x0000000A (10)
+     Path         REG_EXPAND_SZ  %SystemRoot%\notepad.exe
+     Text         REG_SZ         Текст змінено
+7. RegCloseKey: дескриптор закрито. Ключ залишено для перегляду в RegEdit; видалити: RegTool --demo-clean

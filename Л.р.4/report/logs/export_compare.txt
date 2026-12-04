@@ -1,0 +1,1 @@
+cmp: файли demo_export.reg (власна генерація) та demo_export_regexe.reg (reg.exe) ІДЕНТИЧНІ
